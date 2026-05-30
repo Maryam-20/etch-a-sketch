@@ -1,8 +1,15 @@
-const body = document.querySelector("body")
+const body = document.querySelector("body");
+body.style.backgroundColor = "aqua";
 const container = document.querySelector("#container");
 const boxDimension = document.createElement("button");
 boxDimension.textContent = "Specify Square Dimension";
-body.insertBefore(boxDimension, body.firstChild)
+boxDimension.style.margin = "10px 50%";
+boxDimension.style.width = "140px";
+boxDimension.style.padding = "10px";
+boxDimension.style.fontWeight = "600"
+boxDimension.style.backgroundColor = "blue";
+boxDimension.style.color = "white";
+body.insertBefore(boxDimension, body.firstChild);
 
 function specifyBoxDimension () {
     return new Promise((resolve) => {
@@ -12,7 +19,7 @@ function specifyBoxDimension () {
         console.log(m, n);
         resolve([m, n]);
         });
-    }, {once:true})
+    }, {once:true});
     
 };
 
@@ -32,8 +39,18 @@ function createSquareDiv (m, n) {
 };
 
 function displaySquares (m, n) {
+    const childDivs = document.querySelectorAll(".childDiv");
+    // childDiv.style.backgroundColor = 
     container.style.display = "flex";
     container.style.flexWrap = "wrap";
+    childDivs.forEach((childDiv) => {
+        childDiv.addEventListener("mouseover", () => {
+        
+        const randomHue = Math.floor(Math.random() * 360);
+        childDiv.style.backgroundColor = `hsl(${randomHue}, 70%, 60%)`;
+    });
+    });
+    
 };
 
 async function main () {
